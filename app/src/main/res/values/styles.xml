@@ -1,0 +1,15 @@
+<resources>
+    <style name="BaseTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/lightBars</item>
+        <item name="android:windowLightNavigationBar">@bool/lightBars</item>
+        <item name="android:colorAccent">#1D9BF0</item>
+    </style>
+    <style name="AppTheme" parent="BaseTheme"/>
+    <color name="brand">#000000</color>
+    <color name="canvas">#000000</color>
+    <bool name="lightBars">false</bool>
+</resources>

@@ -1,0 +1,11 @@
+build/
+build-stage.*/
+.gradle/
+.idea/
+local.properties
+*.p12
+*.keystore
+*.jks
+*.apk
+*.idsig
+node_modules/

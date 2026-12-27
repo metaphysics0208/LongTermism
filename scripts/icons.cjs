@@ -1,0 +1,8 @@
+const fs=require('fs'),lib=require('lucide');
+const names=('House Search Gem Eye EyeOff X Check Plus ArrowDownUp ListFilter CopyCheck Trash2 Pin PinOff Pencil Copy Ellipsis Tag CalendarDays Shapes BadgeJapaneseYen Box PackageOpen SlidersHorizontal CircleDollarSign Banknote ArrowLeft ArrowRight ChevronRight ChevronLeft ChevronDown ChevronUp CirclePlus CircleMinus Target Timer TimerOff Wallet Coins Hourglass AlarmClock NotebookPen Paperclip Repeat2 CheckCheck Eraser Camera Image Images Crop Sparkles Smile CircleCheck CircleHelp ArrowUpRight SquareArrowOutUpRight ArrowDownToLine Share2 FileSpreadsheet Database Save Cloud CloudCheck LockKeyhole Languages Sun Moon SunMoon Palette LayoutGrid List Shirt PersonStanding Settings2 ChartSpline Percent TrendingUp CalendarRange BatteryCharging Heart FolderOpen RefreshCcw ShieldCheck ReceiptText ChartPie CalendarCheck Filter RotateCcw Gauge Gift Edit3 MoreHorizontal CalendarClock Clock3 Info Star StarOff ShoppingBag Layers ListChecks CircleUserRound Download Upload FileJson Bell BellRing Settings UserRound Calculator FileText ArrowUp ArrowDown BadgeCheck Archive ArchiveRestore HardDrive Send FileUp SquarePen ExternalLink ScanHeart ImagePlus PackageCheck FolderPlus PanelTop Folder Tag Tags MoveUp MoveDown ArrowLeftRight CheckSquare Wrench PiggyBank Minus Calculator Hash BookOpen Smartphone HandCoins CircleArrowUp FileDown').split(' ');
+const svg={};
+for(const name of names){
+  if(!lib[name])throw Error(name);
+  svg[name]=lib[name].map(([tag,p])=>'<'+tag+' '+Object.entries(p).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('');
+}
+fs.writeFileSync(__dirname+'/../app/src/main/assets/icons.js','const icons = '+JSON.stringify(svg)+';\n');
